@@ -28,10 +28,10 @@ jobs:
       - name: Install WiX
         run: choco install wixtoolset --yes --no-progress
 
-      - name: Build installer
+      - name: Build Windows installer
         run: mvn --batch-mode clean verify
 
-      - name: Upload Windows installer
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: NCCIA-Portal-Setup
