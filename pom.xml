@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -17,7 +18,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-
         <javafx.version>26</javafx.version>
         <mainClass>pk.gov.nccia.nccianew.AppLauncher</mainClass>
         <app.name>NCCIA-Portal</app.name>
@@ -25,36 +25,28 @@
     </properties>
 
     <dependencies>
-
-        <!-- JavaFX Controls -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- JavaFX Graphics -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- JavaFX Base -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-base</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-
-        <!-- Keep any other dependencies required by your project here -->
-
     </dependencies>
 
     <build>
         <plugins>
 
-            <!-- Java Compiler -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -64,17 +56,6 @@
                 </configuration>
             </plugin>
 
-            <!-- JavaFX Plugin -->
-            <plugin>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.8</version>
-                <configuration>
-                    <mainClass>${mainClass}</mainClass>
-                </configuration>
-            </plugin>
-
-            <!-- Create application JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -90,7 +71,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Copy runtime dependencies -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -112,7 +92,6 @@
                 </executions>
             </plugin>
 
-            <!-- Copy application JAR into jpackage input folder -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -130,9 +109,7 @@
                             </outputDirectory>
                             <resources>
                                 <resource>
-                                    <directory>
-                                        ${project.build.directory}
-                                    </directory>
+                                    <directory>${project.build.directory}</directory>
                                     <filtering>false</filtering>
                                     <includes>
                                         <include>${project.build.finalName}.jar</include>
@@ -144,28 +121,23 @@
                 </executions>
             </plugin>
 
-            <!-- Create Windows portable application -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.3</version>
                 <executions>
                     <execution>
-                        <id>create-windows-app</id>
+                        <id>create-windows-installer</id>
                         <phase>verify</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
                         <configuration>
-
-                            <executable>
-                                ${java.home}/bin/jpackage.exe
-                            </executable>
-
+                            <executable>${java.home}/bin/jpackage.exe</executable>
                             <arguments>
 
                                 <argument>--type</argument>
-                                <argument>app-image</argument>
+                                <argument>exe</argument>
 
                                 <argument>--name</argument>
                                 <argument>${app.name}</argument>
@@ -194,6 +166,11 @@
                                 <argument>--dest</argument>
                                 <argument>${project.build.directory}/installer</argument>
 
+                                <argument>--win-menu</argument>
+                                <argument>--win-shortcut</argument>
+                                <argument>--win-menu-group</argument>
+                                <argument>NCCIA Portal</argument>
+
                             </arguments>
                         </configuration>
                     </execution>
@@ -202,5 +179,4 @@
 
         </plugins>
     </build>
-
 </project>
